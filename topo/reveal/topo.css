@@ -250,3 +250,7 @@
 @media print {
   .reveal-viewport { background-color: var(--topo-black); }
 }
+
+/* Allows half the slide to be dimmed */
+.reveal .fragment.undim         { opacity: 0.3; visibility: inherit; }
+.reveal .fragment.undim.visible { opacity: 1; }
