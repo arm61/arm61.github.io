@@ -251,6 +251,8 @@
   .reveal-viewport { background-color: var(--topo-black); }
 }
 
-/* Allows half the slide to be dimmed */
-.reveal .fragment.undim         { opacity: 0.3; visibility: inherit; }
-.reveal .fragment.undim.visible { opacity: 1; }
+/* "custom" stops reveal's default hide-until-shown behaviour */
+.reveal .fragment.dim-later           { opacity: 1; }
+.reveal .fragment.dim-later.visible   { opacity: 0.3; }
+.reveal .fragment.undim-later         { opacity: 0.3; }
+.reveal .fragment.undim-later.visible { opacity: 1; }
