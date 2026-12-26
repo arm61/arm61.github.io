@@ -239,6 +239,8 @@
 }
 .reveal ol.bibliography .journal { color: var(--topo-lightgrey); }
 .reveal ol.bibliography .doi { color: var(--topo-lightgrey); white-space: nowrap; }
+.reveal ol.bibliography li.bib-error { color: #e07a7a; padding-left: 0; font-size: 22px; }
+.reveal ol.bibliography li.bib-error::before { content: none; }
 
 /* Final slide: references + waving figure */
 .reveal .thanks img { width: 100%; display: block; }
