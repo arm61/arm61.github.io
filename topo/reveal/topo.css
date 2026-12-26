@@ -1,0 +1,250 @@
+/* topo.css: reveal.js theme matching the beamer "topo" theme / Keynote PSI deck.
+ * Slides are laid out at 1920 x 1080 (Keynote's size), so px values here map
+ * directly onto the original Keynote geometry.
+ */
+
+/* ------------------------------------------------------------------ fonts */
+/* Back Issues BB is bundled in reveal/fonts: browsers (Safari especially)
+ * will not use fonts installed by the user, only system fonts. Helvetica
+ * Neue is a macOS system font, so it needs no bundling. */
+@font-face { font-family: "TopoComic"; font-weight: 400; font-style: normal;
+  src: url("fonts/BackIssuesBB_reg.otf") format("opentype"); }
+@font-face { font-family: "TopoComic"; font-weight: 400; font-style: italic;
+  src: url("fonts/BackIssuesBB_ital.otf") format("opentype"); }
+@font-face { font-family: "TopoComic"; font-weight: 700; font-style: italic;
+  src: url("fonts/BackIssuesBB_boldital.otf") format("opentype"); }
+@font-face { font-family: "TopoComic"; font-weight: 700; font-style: normal;  /* no upright bold */
+  src: url("fonts/BackIssuesBB_boldital.otf") format("opentype"); }
+
+/* ---------------------------------------------------------------- colours */
+:root {
+  --topo-black: #000000;
+  --topo-white: #ffffff;
+  --topo-green: #72c48c;      /* accent / plot fill */
+  --topo-palegreen: #9ed3a3;
+  --topo-blue: #a7c7e7;       /* secondary accent */
+  --topo-grey: #808080;       /* panel dividers */
+  --topo-lightgrey: #bfbfbf;
+
+  --topo-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --topo-comic: "TopoComic", "Back Issues BB", "xkcd Script", "Humor Sans", "Comic Neue", cursive;
+}
+
+/* ------------------------------------------------------------ base / fonts */
+/* Backgrounds are set per slide by topo.js (so they also print to PDF). */
+.reveal-viewport { background: var(--topo-black); }
+
+.reveal {
+  font-family: var(--topo-sans);
+  font-weight: 300;                 /* Helvetica Neue Light for body text */
+  font-size: 42px;
+  line-height: 1.3;
+  color: var(--topo-white);
+}
+
+.reveal ::selection { background: var(--topo-green); color: var(--topo-black); }
+
+.reveal b, .reveal strong { font-weight: 500; }   /* Medium */
+.reveal i, .reveal em { font-style: italic; }
+.reveal a { color: inherit; text-decoration: none; }
+.reveal a:hover { text-decoration: underline; }
+.reveal .alert { color: var(--topo-green); }
+.reveal .green { color: var(--topo-green); }
+.reveal .blue  { color: var(--topo-blue); }
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: var(--topo-sans);
+  font-weight: 300;
+  color: var(--topo-white);
+  text-transform: none;
+  letter-spacing: normal;
+  margin: 0 0 0.4em;
+  line-height: 1.15;
+}
+.reveal h1 { font-size: 96px; }
+.reveal h2 { font-size: 72px; }   /* frame title */
+.reveal h3 { font-size: 52px; }
+.reveal h4 { font-size: 42px; font-weight: 500; }
+
+.reveal p { margin: 0 0 0.8em; }
+.reveal p:last-child { margin-bottom: 0; }
+
+/* Hand-drawn comic lettering (Back Issues BB is all caps; bold = bold italic) */
+.reveal .comic { font-family: var(--topo-comic); font-weight: normal; }
+.reveal .comic b, .reveal .comic strong { font-weight: bold; font-style: italic; }
+
+/* Lists: small green bullets */
+.reveal ul { list-style: none; margin: 0 0 0 1em; padding: 0; text-align: left; }
+.reveal ul li { position: relative; margin: 0.25em 0; }
+.reveal ul li::before {
+  content: ""; position: absolute; left: -0.9em; top: 0.53em;
+  width: 0.28em; height: 0.28em; border-radius: 50%; background: var(--topo-green);
+}
+.reveal ul ul { font-size: 0.8em; }
+.reveal ul ul li::before { background: none; border: 2px solid var(--topo-green); width: 0.22em; height: 0.22em; top: 0.5em; }
+.reveal ol { margin: 0 0 0 1.4em; text-align: left; }
+.reveal ol li::marker { color: var(--topo-green); }
+
+/* Tables */
+.reveal table { border-collapse: collapse; margin: 0 auto; }
+.reveal table th, .reveal table td { padding: 0.15em 1em; border: none; }
+.reveal table th { font-weight: 500; }
+
+/* ------------------------------------------------------------ slide frame */
+/* Slides are full-size frames; topo.js wraps the content after an <h2> in a
+ * vertically-centred .body. Add class "free" to a section to opt out. */
+.reveal .slides > section,
+.reveal .slides > section > section {
+  height: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  text-align: center;
+}
+.reveal .slides section > .frame {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: 50px 130px 100px;
+  box-sizing: border-box;
+}
+.reveal .slides section > .frame > h2 { flex: none; margin: 0 0 0.2em; }
+.reveal .slides section > .frame > .body {
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+/* Columns: <div class="columns"><div>..</div><div>..</div></div>
+ * Use style="--w: 60%" on a column to fix its width. */
+.reveal .columns { display: flex; align-items: center; justify-content: space-between; gap: 80px; }
+.reveal .columns > * { flex: 1 1 0; min-width: 0; }
+.reveal .columns > [style*="--w"] { flex: 0 0 var(--w); }
+.reveal .columns.top { align-items: flex-start; }
+
+/* Slide number: tiny, centred at the bottom, no box */
+.reveal .slide-number {
+  left: 50%; right: auto; bottom: 14px; transform: translateX(-50%);
+  background: none; color: var(--topo-white);
+  font-family: var(--topo-sans); font-weight: 300; font-size: 12px;
+}
+.reveal .slide-number a { color: inherit; }
+.title .slide-number, .plain .slide-number { display: none !important; }
+
+/* Progress bar & controls in the accent colour */
+.reveal .progress { color: var(--topo-green); height: 2px; }
+.reveal .controls { color: var(--topo-white); opacity: 0.55; right: 22px; bottom: 22px; }
+.reveal .controls:hover { opacity: 1; }
+.reveal .controls .navigate-up, .reveal .controls .navigate-down { color: var(--topo-green); }
+
+/* -------------------------------------------------------------- title slide */
+/* <section class="title-slide" data-state="title"> ... </section>
+ * Box geometry from the Keynote slide: x 33.4-97.5 %, y 55.5-95.5 %. */
+.reveal .title-slide .title-box {
+  position: absolute;
+  left: 33.4%; right: 2.5%; top: 55.5%; bottom: 4.5%;
+  background: var(--topo-white); color: var(--topo-black);
+  border-radius: 6px;
+  padding: 30px 40px 30px 42px;
+  box-sizing: border-box;
+  text-align: left;
+  display: flex; flex-direction: column;
+}
+.reveal .title-slide h1 {
+  font-size: 47px; font-weight: 500; line-height: 1.15; color: var(--topo-black); margin: 0;
+}
+.reveal .title-slide .subtitle { font-size: 30px; font-weight: 300; margin-top: 32px; }
+.reveal .title-slide .credit {
+  margin-top: auto; align-self: flex-end; text-align: right;
+  width: 52%; border-top: 2px solid var(--topo-black); padding-top: 8px;
+}
+.reveal .title-slide .credit .name { font-size: 31px; font-weight: 500; line-height: 1.3; }
+.reveal .title-slide .credit .label { font-size: 22px; font-weight: 300; line-height: 1.32; }
+
+/* ------------------------------------------------------------ section slide */
+.reveal .section-slide .body h1 { font-size: 96px; font-weight: 300; margin: 0; }
+
+/* ------------------------------------------------------------------ helpers */
+/* Take-home message: <div class="keymessage fragment">...</div>
+ * add class "dim" to darken the rest of the slide to 50 %. */
+.reveal .keymessage {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.reveal .keymessage.dim { background: rgba(0, 0, 0, 0.5); }
+.reveal .keymessage > div {
+  width: 62%;
+  background: var(--topo-white); color: var(--topo-black);
+  border-radius: 54px;
+  padding: 40px 50px;
+  font-size: 55px; font-weight: 400; line-height: 1.25;
+}
+.reveal .keymessage b, .reveal .keymessage strong { font-weight: 700; }
+
+/* Panels split by thick grey bars: <section class="panels"> with N children */
+.reveal .slides section.panels > .frame { padding: 0; }
+.reveal .slides section.panels > .frame > .body {
+  flex-direction: row; justify-content: stretch; align-items: stretch;
+}
+.reveal .slides section.panels > .frame > .body > * {
+  flex: 1 1 0; padding: 140px 40px 60px; box-sizing: border-box;
+  border-left: 11px solid var(--topo-grey);
+}
+.reveal .slides section.panels > .frame > .body > *:first-child { border-left: none; }
+.reveal .panels h3 { font-size: 42px; margin-bottom: 1.5em; }
+
+/* Thick white frame around plots */
+.reveal .plotbox { border: 11px solid var(--topo-white); display: inline-block; line-height: 0; }
+.reveal .plotbox > * { display: block; max-width: 100%; }
+
+/* Figures with captions:
+ *   <figure><div class="plotbox">...</div><figcaption>Text</figcaption></figure>
+ * Small, centred, light grey, with a green "Fig. n:" label numbered through
+ * the deck. Add class "plain-figures" to the .reveal div to drop the label. */
+.reveal figure { margin: 0; display: inline-flex; flex-direction: column; align-items: center; max-width: 100%; }
+.reveal figcaption {
+  margin-top: 14px; font-size: 26px; line-height: 1.3; font-weight: 300;
+  color: var(--topo-lightgrey); text-align: center; max-width: 100%;
+}
+.reveal .slides { counter-reset: topo-figure; }
+.reveal figure:has(figcaption) { counter-increment: topo-figure; }
+.reveal figcaption::before {
+  content: "Fig.\00a0" counter(topo-figure) ": "; color: var(--topo-green);
+}
+.reveal.plain-figures figcaption::before { content: none; }
+
+/* Images/SVG never exceed the slide */
+.reveal img, .reveal svg, .reveal video { max-width: 100%; max-height: 100%; }
+
+/* Small helper text */
+.reveal .small { font-size: 0.75em; }
+.reveal .tiny  { font-size: 22px; }
+
+/* Code */
+.reveal pre { font-size: 26px; box-shadow: none; width: 100%; }
+.reveal code { font-family: "SF Mono", Menlo, monospace; }
+.reveal pre code { background: rgba(255, 255, 255, 0.08); border-radius: 6px; padding: 0.6em 0.8em; }
+
+/* ------------------------------------------------------------- references */
+/* In-text: <cite data-key="key1,key2"></cite> becomes superscript numbers. */
+.reveal cite { font-style: normal; }
+.reveal cite sup, .reveal sup.cite {
+  font-size: 0.55em; vertical-align: super; line-height: 0; color: var(--topo-green);
+}
+.reveal ol.bibliography {
+  list-style: none; margin: 0; padding: 0; text-align: left;
+  font-size: 26px; line-height: 1.45;
+}
+.reveal ol.bibliography li { position: relative; padding-left: 2.2em; margin: 0 0 0.7em; }
+.reveal ol.bibliography li::before {
+  content: "[" attr(data-n) "]"; position: absolute; left: 0; color: var(--topo-green);
+}
+.reveal ol.bibliography .journal { color: var(--topo-lightgrey); }
+.reveal ol.bibliography .doi { color: var(--topo-lightgrey); white-space: nowrap; }
+
+/* Final slide: references + waving figure */
+.reveal .thanks img { width: 100%; display: block; }
+.reveal .thanks .contact { font-size: 22px; line-height: 1.35; margin-top: 10px; }
+
+/* ---------------------------------------------------------------- print/PDF */
+@media print {
+  .reveal-viewport { background-color: var(--topo-black); }
+}
