@@ -11,6 +11,8 @@
  *     files from a double-clicked page), and/or by pasting BibTeX into
  *       <script type="text/x-bibtex"> @article{...} </script>
  *     (works anywhere, including file://).
+ *     data-bold="A. R. McCluskey" on the <ol> makes that author bold
+ *     (as printed: initials + surname; separate several with ";").
  *   - starts Reveal with 1920x1080 settings; slide numbers skip the title
  *   - navigation: arrow keys / on-screen arrows move left-right between
  *     sections and up-down within a vertical stack (nested <section>s)
@@ -258,22 +260,26 @@
     return f + latexToHTML(last) + (jr ? ", " + latexToHTML(jr) : "");
   }
 
-  function formatAuthors(a, max = 10) {
+  // bold: names to embolden, as they are printed, e.g. ["A. R. McCluskey"]
+  function formatAuthors(a, max = 10, bold = []) {
+    const plain = (h) => h.replace(/<[^>]*>/g, "").replace(/\u00a0/g, " ").trim();
+    const want = bold.map((b) => b.replace(/\u00a0/g, " ").trim());
+    const fmt = (n) => { const h = formatName(n); return want.includes(plain(h)) ? "<b>" + h + "</b>" : h; };
     if (!a) return "";
     let names = splitTop(a, /\s+and\s+/i);
     const others = names[names.length - 1] === "others";
     if (others) names.pop();
-    if (names.length > max) { names = names.slice(0, 1); return formatName(names[0]) + " <i>et al.</i>"; }
-    const f = names.map(formatName);
+    if (names.length > max) { names = names.slice(0, 1); return fmt(names[0]) + " <i>et al.</i>"; }
+    const f = names.map(fmt);
     if (others) return f.join(", ") + " <i>et al.</i>";
     if (f.length === 1) return f[0];
     if (f.length === 2) return f[0] + " and " + f[1];
     return f.slice(0, -1).join(", ") + ", and " + f[f.length - 1];
   }
 
-  function formatEntry(e) {
+  function formatEntry(e, bold = []) {
     const F = e.fields, H = (k) => (F[k] ? latexToHTML(F[k]) : "");
-    const authors = formatAuthors(F.author || F.editor);
+    const authors = formatAuthors(F.author || F.editor, 10, bold);
     // article-like titles in sentence case (as biblatex-phys); book titles as written
     const title = F.title ? latexToHTML(e.type === "book" ? F.title : sentenceCase(F.title)) : "";
     const year = H("year") || (F.date ? F.date.slice(0, 4) : "");
@@ -341,12 +347,14 @@
     }
     // turn entries into <li data-key> items (hand-written items take priority)
     root.querySelectorAll("ol.bibliography").forEach((ol) => {
+      // <ol class="bibliography" data-bold="A. R. McCluskey; T. Snow">
+      const bold = (ol.dataset.bold || "").split(";").map((x) => x.trim()).filter(Boolean);
       const have = new Set(Array.from(ol.querySelectorAll(":scope > li[data-key]")).map((li) => li.dataset.key));
       Object.values(entries).forEach((e) => {
         if (have.has(e.key)) return;
         const li = document.createElement("li");
         li.dataset.key = e.key;
-        li.innerHTML = formatEntry(e);
+        li.innerHTML = formatEntry(e, bold);
         ol.appendChild(li);
       });
     });
